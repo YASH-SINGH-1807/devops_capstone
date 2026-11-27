@@ -1,0 +1,25 @@
+---
+- name: DevOps Capstone Configuration Management
+  hosts: local
+  connection: local
+  become: false
+
+  tasks:
+    - name: Display Ansible success message
+      ansible.builtin.debug:
+        msg: "Ansible configuration management is working!"
+
+    - name: Check Python version
+      ansible.builtin.command: python3 --version
+      register: python_version
+      changed_when: false
+
+    - name: Display Python version
+      ansible.builtin.debug:
+        msg: "{{ python_version.stdout }}"
+
+    - name: Create DevOps project directory
+      ansible.builtin.file:
+        path: "{{ ansible_env.HOME }}/devops-capstone-ansible"
+        state: directory
+        mode: "0755"
